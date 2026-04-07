@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+
+<BorderPane prefHeight="600" prefWidth="1000" style="-fx-font-family: 'Segoe UI', Arial;" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/25" fx:controller="com.example.dashboard.DashboardController">
+
+    <!-- LEFT SIDEBAR -->
+    <left>
+        <VBox prefWidth="240" spacing="12" style="-fx-background-color: #0f172a; -fx-padding: 18;">
+            <!-- Avatar area -->
+            <StackPane prefHeight="80" prefWidth="80" style="-fx-alignment: CENTER;">
+                <!-- Circle background visible autour de la photo -->
+                <Circle fx:id="profileBg" fill="#2563eb" radius="36" />
+                <!-- ImageView de profil; le controller charge l'image -->
+                <ImageView fx:id="profileImage" disable="true" fitHeight="64" fitWidth="64" preserveRatio="true" rotate="90.0">
+               <image>
+                  <Image url="@../../../../images/photoprophilpourtestet.JPG" />
+               </image>
+               <StackPane.margin>
+                  <Insets right="1.0" />
+               </StackPane.margin></ImageView>
+                <!-- COMMENTAIRE: mettre la photo de profil dans src/main/resources/images/rayan.png -->
+            </StackPane>
+
+            <Label style="-fx-text-fill: #ffffff; -fx-font-size: 14px; -fx-font-weight: bold;" text="ASSISTANT" />
+            <Label style="-fx-text-fill: #cbd5e1; -fx-font-size: 12px;" text="Bonjour, Rayan" />
+
+            <VBox spacing="6" style="-fx-padding: 8 0 0 0;">
+                <!-- Boutons de navigation avec icônes; controller charge les icônes -->
+                <Button fx:id="btnDashboard" style="-fx-background-color: transparent; -fx-text-fill: #e2e8f0; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT;" text="Dashboard">
+                    <graphic>
+                        <ImageView fx:id="iconDashboard" fitHeight="16" fitWidth="16" preserveRatio="true" />
+                    </graphic>
+                </Button>
+                <Button fx:id="btnEtudes" style="-fx-background-color: transparent; -fx-text-fill: #e2e8f0; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT;" text="Études">
+                    <graphic>
+                        <ImageView fx:id="iconEtudes" fitHeight="16" fitWidth="16" preserveRatio="true" />
+                    </graphic>
+                </Button>
+                <Button fx:id="btnWorkout" style="-fx-background-color: transparent; -fx-text-fill: #e2e8f0; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT;" text="Workout">
+                    <graphic>
+                        <ImageView fx:id="iconWorkout" fitHeight="16" fitWidth="16" preserveRatio="true" />
+                    </graphic>
+                </Button>
+                <Button fx:id="btnCooking" style="-fx-background-color: transparent; -fx-text-fill: #e2e8f0; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT;" text="Cooking">
+                    <graphic>
+                        <ImageView fx:id="iconCooking" fitHeight="16" fitWidth="16" preserveRatio="true" />
+                    </graphic>
+                </Button>
+                <Button fx:id="btnTravels" style="-fx-background-color: transparent; -fx-text-fill: #e2e8f0; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT;" text="Travels">
+                    <graphic>
+                        <ImageView fx:id="iconTravels" fitHeight="16" fitWidth="16" preserveRatio="true" />
+                    </graphic>
+                </Button>
+                <Button fx:id="btnSalary" style="-fx-background-color: transparent; -fx-text-fill: #e2e8f0; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT;" text="Salary">
+                    <graphic>
+                        <ImageView fx:id="iconSalary" fitHeight="16" fitWidth="16" preserveRatio="true" />
+                    </graphic>
+                </Button>
+                <Button fx:id="btnSettings" style="-fx-background-color: transparent; -fx-text-fill: #e2e8f0; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT;" text="Paramètres">
+                    <graphic>
+                        <ImageView fx:id="iconSettings" fitHeight="16" fitWidth="16" preserveRatio="true" />
+                    </graphic>
+                </Button>
+            </VBox>
+        </VBox>
+    </left>
+
+    <!-- MAIN CONTENT -->
+    <center>
+        <VBox spacing="18" style="-fx-padding: 22; -fx-background-color: #0f172a;">
+            <Label style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #0f172a;" text="INTELLIGENT ASSISTANT - YOUR PERSONAL OVERVIEW" />
+
+            <!-- GRID DASHBOARD 3x2 -->
+            <GridPane hgap="20" vgap="20">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="33" />
+                    <ColumnConstraints percentWidth="33" />
+                    <ColumnConstraints percentWidth="34" />
+                </columnConstraints>
+
+                <!-- CARD 1 Blue -->
+                <VBox spacing="8" style="-fx-background-color: linear-gradient(#3b82f6, #2563eb); -fx-padding: 14; -fx-background-radius: 8;" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <ImageView fx:id="cardIconStudy" fitHeight="20" fitWidth="20" preserveRatio="true" />
+                        <!-- COMMENTAIRE: icône livre dans src/main/resources/icons/book.png -->
+                        <Label style="-fx-text-fill: white; -fx-font-weight: bold;" text="Priorité Études" />
+                    </HBox>
+                    <Label style="-fx-text-fill: rgba(255,255,255,0.95); -fx-font-size: 12px;" text="EXAMEN JAVA PROCHAIN" />
+                    <Button fx:id="btnOpenStudy" style="-fx-background-color: rgba(255,255,255,0.15); -fx-text-fill: white; -fx-background-radius: 6; -fx-padding: 6 10 6 10;" text="Ouvrir supports">
+                        <graphic>
+                            <ImageView fx:id="iconOpenStudy" fitHeight="14" fitWidth="14" preserveRatio="true" />
+                        </graphic>
+                    </Button>
+                </VBox>
+
+                <!-- CARD 2 Green -->
+                <VBox spacing="8" style="-fx-background-color: linear-gradient(#10b981, #059669); -fx-padding: 14; -fx-background-radius: 8;" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <ImageView fx:id="cardIconWorkout" fitHeight="20" fitWidth="20" preserveRatio="true" />
+                        <!-- COMMENTAIRE: icône haltère dans src/main/resources/icons/dumbbell.png -->
+                        <Label style="-fx-text-fill: white; -fx-font-weight: bold;" text="Workout" />
+                    </HBox>
+                    <Label style="-fx-text-fill: rgba(255,255,255,0.95); -fx-font-size: 12px;" text="Focus Pectoraux" />
+                    <Button fx:id="btnStartWorkout" style="-fx-background-color: rgba(255,255,255,0.15); -fx-text-fill: white; -fx-background-radius: 6; -fx-padding: 6 10 6 10;" text="Lancer séance">
+                        <graphic>
+                            <ImageView fx:id="iconStartWorkout" fitHeight="14" fitWidth="14" preserveRatio="true" />
+                        </graphic>
+                    </Button>
+                </VBox>
+
+                <!-- CARD 3 Yellow -->
+                <VBox spacing="8" style="-fx-background-color: linear-gradient(#f59e0b, #f97316); -fx-padding: 14; -fx-background-radius: 8;" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <ImageView fx:id="cardIconFood" fitHeight="20" fitWidth="20" preserveRatio="true" />
+                        <!-- COMMENTAIRE: icône recette dans src/main/resources/icons/recipe.png -->
+                        <Label style="-fx-text-fill: white; -fx-font-weight: bold;" text="Anti-Gaspillage" />
+                    </HBox>
+                    <Label style="-fx-text-fill: rgba(255,255,255,0.95); -fx-font-size: 12px;" text="Œufs expirés demain" />
+                    <Button fx:id="btnViewRecipe" style="-fx-background-color: rgba(255,255,255,0.15); -fx-text-fill: white; -fx-background-radius: 6; -fx-padding: 6 10 6 10;" text="Voir recette">
+                        <graphic>
+                            <ImageView fx:id="iconViewRecipe" fitHeight="14" fitWidth="14" preserveRatio="true" />
+                        </graphic>
+                    </Button>
+                </VBox>
+
+                <!-- CARD 4 Purple -->
+                <VBox spacing="8" style="-fx-background-color: linear-gradient(#8b5cf6, #7c3aed); -fx-padding: 14; -fx-background-radius: 8;" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <ImageView fx:id="cardIconTravel" fitHeight="20" fitWidth="20" preserveRatio="true" />
+                        <!-- COMMENTAIRE: icône avion dans src/main/resources/icons/plane.png -->
+                        <Label style="-fx-text-fill: white; -fx-font-weight: bold;" text="Voyage" />
+                    </HBox>
+                    <Label style="-fx-text-fill: rgba(255,255,255,0.95); -fx-font-size: 12px;" text="Paris - 10 jours" />
+                    <Button fx:id="btnConfirmTravel" style="-fx-background-color: rgba(255,255,255,0.15); -fx-text-fill: white; -fx-background-radius: 6; -fx-padding: 6 10 6 10;" text="Valider">
+                        <graphic>
+                            <ImageView fx:id="iconConfirmTravel" fitHeight="14" fitWidth="14" preserveRatio="true" />
+                        </graphic>
+                    </Button>
+                </VBox>
+
+                <!-- CARD 5 Orange -->
+                <VBox spacing="8" style="-fx-background-color: linear-gradient(#fb923c, #f97316); -fx-padding: 14; -fx-background-radius: 8;" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <ImageView fx:id="cardIconFinance" fitHeight="20" fitWidth="20" preserveRatio="true" />
+                        <!-- COMMENTAIRE: icône portefeuille dans src/main/resources/icons/wallet.png -->
+                        <Label style="-fx-text-fill: white; -fx-font-weight: bold;" text="Finance" />
+                    </HBox>
+                    <Label style="-fx-text-fill: rgba(255,255,255,0.95); -fx-font-size: 12px;" text="Reste: 450 TND" />
+                    <Button fx:id="btnAlertFinance" style="-fx-background-color: rgba(255,255,255,0.15); -fx-text-fill: white; -fx-background-radius: 6; -fx-padding: 6 10 6 10;" text="Alerte">
+                        <graphic>
+                            <ImageView fx:id="iconAlertFinance" fitHeight="14" fitWidth="14" preserveRatio="true" />
+                        </graphic>
+                    </Button>
+                </VBox>
+
+                <!-- CARD 6 Gray -->
+                <VBox spacing="8" style="-fx-background-color: #f8fafc; -fx-padding: 14; -fx-background-radius: 8; -fx-border-color: #e2e8f0; -fx-border-radius: 8;" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <ImageView fx:id="cardIconSystem" fitHeight="20" fitWidth="20" preserveRatio="true" />
+                        <!-- COMMENTAIRE: icône stats dans src/main/resources/icons/stats.png -->
+                        <Label style="-fx-text-fill: #0f172a; -fx-font-weight: bold;" text="Système" />
+                    </HBox>
+                    <Label style="-fx-text-fill: #334155; -fx-font-size: 12px;" text="Backup OK" />
+                    <Button fx:id="btnStats" style="-fx-background-color: #e2e8f0; -fx-text-fill: #0f172a; -fx-background-radius: 6; -fx-padding: 6 10 6 10;" text="Stats">
+                        <graphic>
+                            <ImageView fx:id="iconStats" fitHeight="14" fitWidth="14" preserveRatio="true" />
+                        </graphic>
+                    </Button>
+                </VBox>
+            <rowConstraints>
+               <RowConstraints />
+               <RowConstraints />
+            </rowConstraints>
+
+            </GridPane>
+        </VBox>
+    </center>
+
+</BorderPane>
